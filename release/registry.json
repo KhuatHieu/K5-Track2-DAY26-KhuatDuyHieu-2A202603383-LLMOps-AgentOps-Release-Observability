@@ -18,6 +18,15 @@
       "commit_message": "v2: thêm luật P1/P2/P3 (sửa priority_acc 65% ở v1) và luật escalate (sửa escalate_acc 70%); giữ model logix-mini, temperature 0.2",
       "created_at": "2026-12-12T13:34:26+00:00",
       "langfuse_version": null
+    },
+    {
+      "version": 3,
+      "digest": "sha256:b6a78dff3bf36319",
+      "bundle_path": "release/bundles/v3-hotfix.yaml",
+      "model": "logix-mini",
+      "commit_message": "Tăng độ sáng tạo cho phần summary gửi khách",
+      "created_at": "2026-12-12T13:35:14+00:00",
+      "langfuse_version": null
     }
   ],
   "labels": {
@@ -37,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T13:34:26+00:00",
       "reason": "gate PASS (rel-415ba0f9ac)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T13:35:14+00:00",
+      "reason": "override emergency-promotion-v1: Sales yêu cầu phát hành summary 'sáng tạo' ngay trong tối; chấp nhận rủi ro tạm thời, theo dõi và sẵn sàng rollback (INC-2612)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T13:35:14+00:00",
+      "reason": "rollback: Regression sau override: json_valid 85%, score 63.3% (v2: 93.3%); quay về v2 (INC-2612)"
     }
   ]
 }

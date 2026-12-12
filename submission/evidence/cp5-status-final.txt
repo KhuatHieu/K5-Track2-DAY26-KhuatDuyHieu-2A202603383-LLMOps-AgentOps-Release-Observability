@@ -1,0 +1,11 @@
+production -> v2 sha256:c1004c2daa31c56b (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:c1004c2daa31c56b logix-mini release/bundles/v2.yaml | v2: thêm luật P1/P2/P3 (sửa priority_acc 65% ở v1) và luật escalate (sửa escalate_acc 70%); giữ model logix-mini, temperature 0.2 <- production
+  v3 sha256:b6a78dff3bf36319 logix-mini release/bundles/v3-hotfix.yaml | Tăng độ sáng tạo cho phần summary gửi khách
+
+Audit gần nhất:
+  2026-12-12T13:34:26+00:00 rel-cdf057e466 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T13:34:26+00:00 rel-415ba0f9ac PASS         promoted           v2 -> production v2
+  2026-12-12T13:35:14+00:00 rel-7cdb8e75d5 FAIL         blocked            v3 -> production v2
+  2026-12-12T13:35:14+00:00 rel-9d980ca4fa FAIL         override-promoted  v3 -> production v3
+  2026-12-12T13:35:14+00:00 rel-2bdaedbe56 ROLLBACK     rolled-back        v2 -> production v2

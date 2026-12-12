@@ -65,7 +65,7 @@ Log: `submission/evidence/cp3-gate-inconclusive.txt`, `submission/evidence/cp3-g
   - Thêm 3 luật `P1:`, `P2:`, `P3:` có tiêu chí cụ thể: VIP/doanh nghiệp, hàng hỏng ≥ 5.000.000 đồng, trễ ≥ 5 ngày → P1; sự cố đơn hàng cần xử lý trong ngày → P2; câu hỏi chung, đổi thông tin tài khoản, trễ < 2 ngày → P3. Đây đúng là các trường hợp sai ở T027 (câu hỏi tài khoản thành P1) và T007/T053 (hỏng giá trị lớn, trễ 8 ngày thành P2).
   - Thêm luật `escalate = true khi priority là P1 hoặc khi khách dọa hủy hợp đồng/khiếu nại pháp lý; ngược lại escalate = false`. Sửa các ca escalate thừa ở T004, T006, T008, T036, T044 (đều gold P2/P3, escalate false).
   - Giữ `logix-mini`, temperature 0.2, max_tokens 256, tool schema `order_id`. Không thêm few-shot ví dụ để giữ chi phí prompt.
-- Metric v1 → v2 (`release` promote, `submission/reports/⟨rel-id⟩-baseline.json` / `-candidate.json`):
+- Metric v1 → v2 (`release` promote, `submission/reports/rel-415ba0f9ac-baseline.json` / `-candidate.json`):
 
 | Metric | v1 | v2 | Thay đổi |
 |---|---|---|---|
@@ -76,8 +76,8 @@ Log: `submission/evidence/cp3-gate-inconclusive.txt`, `submission/evidence/cp3-g
 | cost / item | $0.000064 | $0.000083 | ×1.297 |
 
 - Đánh đổi: prompt dài hơn (thêm ~4 dòng luật) nên token input tăng; cost/item tăng 29.7% (ratio 1.297, giới hạn policy 2.0, còn dư nhiều) và p95 tăng 4.7% (ratio 1.047, giới hạn 1.3). Đổi lại +15 điểm score. Tôi không đổi sang `logix-pro`: đề cấm, và theo bảng giá mock, model đó đắt ~16 lần ($2.50 vs $0.15 / 1M token input) và chậm hơn (base 950 ms vs 350 ms), chắc chắn vượt `cost_ratio_max` 2.0.
-- Release `paused` (`--judge-timeout 0.3`): release ⟨rel-id⟩, gate INCONCLUSIVE vì `judge_coverage=0.75 < 0.9` → production giữ v1. Release `promoted`: release ⟨rel-id⟩, gate PASS 5/5 check → production v2. Evidence: `submission/evidence/cp4-release-paused.txt`, `cp4-release-promoted.txt`, report `submission/reports/⟨rel-id⟩-{baseline,candidate,gate}.json`.
-- Link PR có check `eval-gate` xanh: ⟨link PR⟩ — ảnh `submission/evidence/cp4-pr-green.png`.
+- Release `paused` (`--judge-timeout 0.3`): release `rel-cdf057e466`, gate INCONCLUSIVE vì `judge_coverage=0.75 < 0.9` → production giữ v1. Release `promoted`: release `rel-415ba0f9ac`, gate PASS 5/5 check → production v2. Evidence: `submission/evidence/cp4-release-paused.txt`, `cp4-release-promoted.txt`, report `submission/reports/rel-415ba0f9ac-{baseline,candidate,gate}.json` (paused: `rel-cdf057e466-*.json`).
+- PR v2: https://github.com/KhuatHieu/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/pull/1 (đã merge). Workflow `eval-gate` trên nhánh `cp4-v2`: **success** — https://github.com/KhuatHieu/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/actions/runs/48980366119 (13 test pass, gate PASS 5/5). ⟨Ảnh `submission/evidence/cp4-pr-green.png`: xem mục 8 về việc trigger `pull_request` trên fork.⟩
 - So sánh trace v1 và v2 trên cùng ticket **T027**: v1 ⟨trace id⟩ trả `P1` (sai), v2 ⟨trace id⟩ trả `P3` (đúng) — ảnh `submission/evidence/cp4-trace-v1-vs-v2.png`. ⟨Kiểm tra lại trên Langfuse rằng T027 đúng ở v2; nếu không, chọn T007 hoặc T053.⟩
 
 ## 6. CP5 — Báo cáo sự cố hotfix
@@ -86,11 +86,13 @@ Log: `submission/evidence/cp3-gate-inconclusive.txt`, `submission/evidence/cp3-g
 
 | Giờ | Sự kiện | Release id |
 |---|---|---|
-| ⟨⟩ | Đồng nghiệp đẩy `v3-hotfix.yaml` ("Tăng độ sáng tạo cho phần summary gửi khách"), PR ⟨link⟩ → `eval-gate` đỏ | — |
-| ⟨⟩ | `release --candidate v3-hotfix.yaml` → **BLOCKED**, production giữ v2 | ⟨rel-id⟩ |
-| ⟨⟩ | Sales ép lên: override `emergency-promotion-v1`, ticket ⟨INC-…⟩ → **OVERRIDE-PROMOTED**, production v3 | ⟨rel-id⟩ |
-| ⟨⟩ | `eval --label production` quan sát production: score 63.3%, json_valid 85% → regression trên Langfuse | — |
-| ⟨⟩ | `rollback --to-version 2` → **ROLLED-BACK**, production v2 | ⟨rel-id⟩ |
+| 13:35 (20:35 GMT+7) | Đồng nghiệp đẩy `v3-hotfix.yaml` ("Tăng độ sáng tạo cho phần summary gửi khách"), PR #2 → `eval-gate` **failure** | — |
+| 13:35:14 | `release --candidate v3-hotfix.yaml` → **BLOCKED**, production giữ v2 | `rel-7cdb8e75d5` |
+| 13:35:14 | Sales ép lên: override `emergency-promotion-v1`, ticket `INC-2612` → **OVERRIDE-PROMOTED**, production v3 | `rel-9d980ca4fa` |
+| 13:35 | `eval --label production` quan sát production: score 63.3%, json_valid 85% (`submission/reports/eval-v3-hotfix-b6a78dff.json`) → regression | — |
+| 13:35:14 | `rollback --to-version 2` → **ROLLED-BACK**, production v2 | `rel-2bdaedbe56` |
+
+(Giờ UTC theo `release/audit_log.jsonl`. Các bước chạy liền nhau nên cùng một giây; trong sự cố thật, khoảng giữa override và rollback là thời gian khách chịu regression.)
 
 - **Thay đổi trong hotfix** (`diff --a v2.yaml --b v3-hotfix.yaml`, `submission/evidence/cp5-diff.txt`): chỉ một trường pinned khác là `params`: `temperature 0.2 → 1.3`. Prompt, model, tools giữ nguyên. Digest `sha256:c1004c2daa31c56b` → `sha256:b6a78dff3bf36319`, đăng ký thành v3.
 - **Nguyên nhân gốc**: temperature 1.3 làm decoding quá ngẫu nhiên. Mục đích của commit là summary "sáng tạo" hơn, nhưng summary và các trường phân loại sinh ra cùng một lượt với cùng một temperature, nên cả JSON lẫn nhãn đều hỏng theo. Chuỗi bằng chứng:
@@ -99,20 +101,20 @@ Log: `submission/evidence/cp3-gate-inconclusive.txt`, `submission/evidence/cp3-g
      - **T002** ⟨trace id⟩: output `{"category": "sai_dia_chi", "priority": P3", …}` — thiếu dấu `"` mở trước `P3`, JSON không parse được, generation có level WARNING "JSON không hợp lệ (finish_reason=stop)". `finish_reason=stop` cho thấy không phải bị cắt do max_tokens mà là sinh sai token.
      - **T042** ⟨trace id⟩: `"priority": P3"` — cùng kiểu hỏng; T008 cũng vậy (3/20 ticket JSON hỏng).
      - **T036** ⟨trace id⟩: JSON hợp lệ nhưng `category` "hoan_tien" bị đổi thành "giao_tre" — nhãn bị xáo dù prompt có định nghĩa đầy đủ (v2 đúng 100% category).
-  3. Gate (`submission/reports/⟨rel-id blocked⟩-gate.json`): 2/5 check hỏng — `json_valid_rate` = 0.85 < 0.95 và `score_drop` = 0.30 > 0.02 (score 93.3% → 63.3%; category 100% → 65%, priority 85% → 60%, escalate 95% → 65%). `tool_error_rate` 0, `p95_latency_ratio` 1.00, `cost_ratio` 1.00 đều đạt, nên cost/latency không tiết lộ được lỗi.
+  3. Gate (`submission/reports/rel-7cdb8e75d5-gate.json`): 2/5 check hỏng — `json_valid_rate` = 0.85 < 0.95 và `score_drop` = 0.30 > 0.02 (score 93.3% → 63.3%; category 100% → 65%, priority 85% → 60%, escalate 95% → 65%). `tool_error_rate` 0, `p95_latency_ratio` 1.00, `cost_ratio` 1.00 đều đạt, nên cost/latency không tiết lộ được lỗi.
 - **Nếu policy chỉ có ngưỡng tuyệt đối** (`json_valid_rate ≥ 0.95`, `tool_error_rate ≤ 0.05`): hotfix của tôi **vẫn bị bắt**, nhưng chỉ nhờ JSON hỏng (3/20 ticket, 85% < 95%). Với 20 ticket, mỗi ticket là 5 điểm %, nên chỉ cần 2 ticket hỏng ít hơn (95%) là lọt. Phần lớn thiệt hại (−30 điểm score) không có check tuyệt đối nào nhìn thấy. Để kiểm chứng, tôi chạy `scratch/v2-temp1.yaml` (v2, temperature 1.0): json_valid **100%**, tool_error 0% → qua hết ngưỡng tuyệt đối, nhưng score 81.7% (−11.6 điểm so với v2; category 85%, priority 75%, escalate 85%). Policy chỉ tuyệt đối sẽ **PASS** bản này; check `score_drop` mới chặn được (`submission/evidence/cp5-absolute-only-v2-temp1.txt`).
-- **Override**: reason "Sales yêu cầu phát hành summary 'sáng tạo' ngay trong tối; chấp nhận rủi ro tạm thời, theo dõi và sẵn sàng rollback", ticket ⟨INC-…⟩. Audit ghi đủ `decision=FAIL`, `action=override-promoted`, `override={name, reason, ticket}`, actor, digest — người sau biết ai ép lên, vì sao, gate đã nói gì. Override nên được kiểm soát:
+- **Override**: reason "Sales yêu cầu phát hành summary 'sáng tạo' ngay trong tối; chấp nhận rủi ro tạm thời, theo dõi và sẵn sàng rollback", ticket `INC-2612`. Audit ghi đủ `decision=FAIL`, `action=override-promoted`, `override={name, reason, ticket}`, actor, digest — người sau biết ai ép lên, vì sao, gate đã nói gì. Override nên được kiểm soát:
   - Chỉ cho các tên override có trong `allowed_overrides` của policy (đã cài: tên lạ → ValueError, không ghi audit, không promote), bắt buộc reason + ticket không rỗng.
   - Cần người thứ hai phê duyệt (không phải người đẩy hotfix), giới hạn người được dùng (CODEOWNERS / GitHub environment protection).
   - Override có thời hạn: tự động mở incident, bắt buộc chạy `eval --label production` ngay sau và rollback nếu metric dưới baseline; báo cáo số lần override định kỳ.
   - Override không bao giờ được dùng cho FAIL do `json_valid_rate`/`tool_error_rate` (hỏng hệ thống cứng), chỉ cho trường hợp đánh đổi chất lượng có chủ đích.
-- **Rollback**: `python src/run.py rollback --to-version 2 --reason "Regression sau override: json_valid 85%, score 63.3% (v2: 93.3%); quay về v2" --ticket ⟨INC-…⟩`. Thời gian chạy ⟨… s⟩ (`submission/evidence/cp5-rollback.txt`). Cần: số version đích (v2, đã biết từ registry/audit), reason, ticket. Nhanh hơn rollback code vì chỉ dời nhãn `production` trong registry sang một version bất biến đã từng PASS gate: không build, không chạy lại eval, không deploy, không revert commit; v2 có digest `sha256:c1004c2daa31c56b` nên chắc chắn khôi phục đúng thứ đã chạy. Rollback code phải revert → CI → build → deploy, mất hàng chục phút, và nếu ai đó đã sửa file bundle thì "bản cũ" chưa chắc giống bản đã chạy.
+- **Rollback**: `python src/run.py rollback --to-version 2 --reason "Regression sau override: json_valid 85%, score 63.3% (v2: 93.3%); quay về v2" --ticket INC-2612` (release `rel-2bdaedbe56`). Thời gian chạy **0.07 s** (đo bằng `date` quanh lệnh) (`submission/evidence/cp5-rollback.txt`). Cần: số version đích (v2, đã biết từ registry/audit), reason, ticket. Nhanh hơn rollback code vì chỉ dời nhãn `production` trong registry sang một version bất biến đã từng PASS gate: không build, không chạy lại eval, không deploy, không revert commit; v2 có digest `sha256:c1004c2daa31c56b` nên chắc chắn khôi phục đúng thứ đã chạy. Rollback code phải revert → CI → build → deploy, mất hàng chục phút, và nếu ai đó đã sửa file bundle thì "bản cũ" chưa chắc giống bản đã chạy.
 - **Phòng ngừa**:
   - Bật branch protection: check `eval-gate` là required, PR bundle phải có reviewer thứ hai; không ai merge/release được bundle FAIL.
   - Tách temperature theo nhiệm vụ: nếu cần summary "sáng tạo", sinh summary ở một lượt riêng thay vì tăng temperature cho cả lượt phân loại. Có thể thêm check tuyệt đối `params.temperature ≤ 0.7` cho bundle phân loại.
   - Tăng cỡ mẫu eval (20 ticket thì 1 ticket = 5 điểm) để `score_drop_max` 2 điểm có ý nghĩa thống kê.
   - Sau mọi override: tự động chạy eval production + cảnh báo trên Langfuse theo version, rollback tự động nếu `score` < baseline − 2 điểm.
-- Link PR có check `eval-gate` đỏ: ⟨link PR⟩ — ảnh `submission/evidence/cp5-pr-red.png`.
+- PR hotfix: https://github.com/KhuatHieu/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/pull/2 (đóng, **không merge**). Workflow `eval-gate` trên nhánh `cp5-hotfix`: **failure** — https://github.com/KhuatHieu/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/actions/runs/48980498049. ⟨Ảnh `submission/evidence/cp5-pr-red.png`.⟩
 
 ## 7. Bonus
 
@@ -130,7 +132,8 @@ Log: `submission/evidence/cp3-gate-inconclusive.txt`, `submission/evidence/cp3-g
 
 ## 8. Khó khăn và cách xử lý
 
-- ⟨Ghi lỗi thật gặp phải, ví dụ: Gemini 429/503 ở CP1 (thời điểm, log đã che key), Langfuse auth.⟩
+- ⟨Ghi lỗi thật gặp phải ở CP1/Langfuse nếu có (thời điểm, log đã che key).⟩
+- GitHub Actions không chạy sự kiện `pull_request` trên repo này (repo là fork): PR #1 và #2 không hiện check dù đã reopen và push thêm commit; API báo Actions `enabled`. `workflow_dispatch` thì chạy được, nên tôi chạy gate bằng `gh workflow run eval-gate -f candidate=…` trên đúng nhánh PR: v2 success (run 48980366119), v3-hotfix failure (run 48980498049). Để có ảnh check trên PR, tôi giữ nhánh `evidence/base-v1` (trước v2) và `evidence/base-v2` (production v2, trước hotfix) để mở lại PR sau khi bật workflow cho fork trong tab Actions.
 - Máy không có Python 3.11, chỉ có 3.15.2; `pip install -r requirements.txt` vẫn cài được google-adk 2.16.1, langfuse 4.18.0, test chạy bình thường.
 - API ADK 2.x dùng `Workflow(edges=...)` thay cho `SequentialAgent` của cookbook cũ: đọc `google/adk/workflow/_graph.py` thấy một edge có thể là tuple chuỗi `("START", researcher, writer)`.
 - Để không làm bẩn `registry.json`/`audit_log.jsonl` (append-only, không được sửa tay) khi thử thiết kế v2, tôi chạy thử toàn bộ quy trình bằng `--no-trace` trên một bản sao repo, rồi mới chạy thật có trace trên repo.

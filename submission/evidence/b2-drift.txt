@@ -1,0 +1,7 @@
+category      của bạn   cao điểm
+  giao_tre       20.0%    57.5%
+  hang_hong      45.0%     5.0%
+  sai_dia_chi    15.0%    17.5%
+  hoan_tien      10.0%    10.0%
+  khac           10.0%    10.0%
+PSI = 1.2788 -> drift
