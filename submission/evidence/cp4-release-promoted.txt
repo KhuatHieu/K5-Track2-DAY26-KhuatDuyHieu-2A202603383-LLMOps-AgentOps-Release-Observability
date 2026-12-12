@@ -1,0 +1,13 @@
+[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
+baseline : n=20 (chấm 20, coverage 100.0%) | score 78.3% [cat 100.0%, pri 65.0%, esc 70.0%] | json_valid 100.0% | tool_err 0.0% | p95 1056 ms | cost/item $0.000064
+candidate: n=20 (chấm 20, coverage 100.0%) | score 93.3% [cat 100.0%, pri 85.0%, esc 95.0%] | json_valid 100.0% | tool_err 0.0% | p95 1106 ms | cost/item $0.000083
+
+GATE (gate-v1): PASS
+  [OK ] json_valid_rate          1.0000 >= 0.95
+  [OK ] tool_error_rate          0.0000 <= 0.05
+  [OK ] score_drop              -0.1500 <= 0.02
+  [OK ] p95_latency_ratio        1.0470 <= 1.3
+  [OK ] cost_ratio               1.2969 <= 2.0
+
+=> PROMOTED | release rel-415ba0f9ac | candidate v2 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-415ba0f9ac-baseline.json', 'candidate': 'submission/reports/rel-415ba0f9ac-candidate.json', 'gate': 'submission/reports/rel-415ba0f9ac-gate.json'}
