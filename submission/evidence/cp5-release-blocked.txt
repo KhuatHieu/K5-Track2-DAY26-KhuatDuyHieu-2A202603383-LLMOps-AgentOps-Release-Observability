@@ -10,5 +10,5 @@ GATE (gate-v1): FAIL
   - json_valid_rate=0.8500 không đạt (>= 0.95)
   - score_drop=0.3000 không đạt (<= 0.02)
 
-=> BLOCKED | release rel-7cdb8e75d5 | candidate v3 | production hiện tại: v2
-   evidence: {'baseline': 'submission/reports/rel-7cdb8e75d5-baseline.json', 'candidate': 'submission/reports/rel-7cdb8e75d5-candidate.json', 'gate': 'submission/reports/rel-7cdb8e75d5-gate.json'}
+=> BLOCKED | release rel-387c264d6a | candidate v3 | production hiện tại: v2
+   evidence: {'baseline': 'submission/reports/rel-387c264d6a-baseline.json', 'candidate': 'submission/reports/rel-387c264d6a-candidate.json', 'gate': 'submission/reports/rel-387c264d6a-gate.json'}

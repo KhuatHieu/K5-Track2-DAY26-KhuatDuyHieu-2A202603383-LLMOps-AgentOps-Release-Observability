@@ -1,7 +1,7 @@
 {
-  "run_id": "eval-main-9f2f157a",
+  "run_id": "eval-main-3b761f7d",
   "run_label": "eval-main",
-  "created_at": "2026-12-12T13:22:10+00:00",
+  "created_at": "2026-12-12T13:42:48+00:00",
   "student_id": "2A202603383",
   "bundle": {
     "name": "logix-ops-triage",
@@ -15,7 +15,7 @@
     "n": 10,
     "judge_timeout": 0.0
   },
-  "traced": false,
+  "traced": true,
   "metrics": {
     "n": 10,
     "scored": 10,
@@ -44,7 +44,7 @@
       "latency_ms": 1007.6,
       "cost_usd": 6.45e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P3\", \"escalate\": false, \"summary\": \"[sai_dia_chi/P3] Đơn LX887507 ghi sai số nhà nên shipper không tìm được, đang bị giữ ở \"}",
-      "trace_id": null
+      "trace_id": "2eafe4b3e896984e93e7cc2c739f1152"
     },
     {
       "ticket_id": "T004",
@@ -60,7 +60,7 @@
       "latency_ms": 896.6,
       "cost_usd": 6.434999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hang_hong/P2] Đơn LX473960: máy lọc không khí giao tới bị nứt, không dùng được. Tôi \"}",
-      "trace_id": null
+      "trace_id": "53c74617576db4a3f501e66f5a076e4b"
     },
     {
       "ticket_id": "T006",
@@ -76,7 +76,7 @@
       "latency_ms": 790.9,
       "cost_usd": 6.33e-05,
       "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hoan_tien/P2] Đơn LX518144 trả hàng thành công rồi mà tiền 2.900.000 đồng vẫn chưa v\"}",
-      "trace_id": null
+      "trace_id": "1e65d234ce2ea4d590b0d5147fef04da"
     },
     {
       "ticket_id": "T007",
@@ -92,7 +92,7 @@
       "latency_ms": 882.5,
       "cost_usd": 6.42e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hang_hong/P2] Đơn LX614883: ghế văn phòng giao tới bị nứt, không dùng được. Tôi đã t\"}",
-      "trace_id": null
+      "trace_id": "69e10dd9524c2287969a4e9092d63a44"
     },
     {
       "ticket_id": "T008",
@@ -108,7 +108,7 @@
       "latency_ms": 979.2,
       "cost_usd": 6.45e-05,
       "output": "{\"category\": \"sai_dia_chi\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[sai_dia_chi/P2] Shipper giao đơn LX944285 tới nhầm địa chỉ ở Hải Phòng, người nhận khô\"}",
-      "trace_id": null
+      "trace_id": "6bda0ee01c8c347bc2fd0441b671d0c5"
     },
     {
       "ticket_id": "T017",
@@ -124,7 +124,7 @@
       "latency_ms": 856.5,
       "cost_usd": 6.659999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Nhận nồi chiên không dầu sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị\"}",
-      "trace_id": null
+      "trace_id": "491865f595946afc4a80288b2c61b027"
     },
     {
       "ticket_id": "T021",
@@ -140,7 +140,7 @@
       "latency_ms": 809.1,
       "cost_usd": 6.434999999999999e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P3\", \"escalate\": true, \"summary\": \"[hang_hong/P3] Nhận tủ lạnh mini sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị đơn kh\"}",
-      "trace_id": null
+      "trace_id": "2574e40c0fddf5c04886117f4e10dd3d"
     },
     {
       "ticket_id": "T027",
@@ -156,7 +156,7 @@
       "latency_ms": 858.4,
       "cost_usd": 5.79e-05,
       "output": "{\"category\": \"khac\", \"priority\": \"P1\", \"escalate\": false, \"summary\": \"[khac/P1] Làm sao để đổi số điện thoại trên tài khoản LogiX của tôi?\"}",
-      "trace_id": null
+      "trace_id": "83abc11f8ee19cf172fd637e37cb5684"
     },
     {
       "ticket_id": "T031",
@@ -172,7 +172,7 @@
       "latency_ms": 910.3,
       "cost_usd": 6.675e-05,
       "output": "{\"category\": \"hang_hong\", \"priority\": \"P1\", \"escalate\": true, \"summary\": \"[hang_hong/P1] Nhận nồi chiên không dầu sáng nay thì hộp bị móp, sản phẩm vỡ. Giá trị\"}",
-      "trace_id": null
+      "trace_id": "ce008f12fd87d4d47afd62ca23266549"
     },
     {
       "ticket_id": "T036",
@@ -188,7 +188,7 @@
       "latency_ms": 888.8,
       "cost_usd": 6.33e-05,
       "output": "{\"category\": \"hoan_tien\", \"priority\": \"P2\", \"escalate\": true, \"summary\": \"[hoan_tien/P2] Đơn LX777321 trả hàng thành công rồi mà tiền 6.800.000 đồng vẫn chưa v\"}",
-      "trace_id": null
+      "trace_id": "693d4d33c5254ca52ccef67d80206da5"
     }
   ]
 }

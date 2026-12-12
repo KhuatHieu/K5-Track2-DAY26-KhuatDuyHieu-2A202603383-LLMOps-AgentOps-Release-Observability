@@ -4,8 +4,8 @@ production -> v2 sha256:c1004c2daa31c56b (release/bundles/v2.yaml)
   v3 sha256:b6a78dff3bf36319 logix-mini release/bundles/v3-hotfix.yaml | Tăng độ sáng tạo cho phần summary gửi khách
 
 Audit gần nhất:
-  2026-12-12T13:34:26+00:00 rel-cdf057e466 INCONCLUSIVE paused             v2 -> production v1
-  2026-12-12T13:34:26+00:00 rel-415ba0f9ac PASS         promoted           v2 -> production v2
-  2026-12-12T13:35:14+00:00 rel-7cdb8e75d5 FAIL         blocked            v3 -> production v2
-  2026-12-12T13:35:14+00:00 rel-9d980ca4fa FAIL         override-promoted  v3 -> production v3
-  2026-12-12T13:35:14+00:00 rel-2bdaedbe56 ROLLBACK     rolled-back        v2 -> production v2
+  2026-12-12T13:42:56+00:00 rel-1c3ad69e24 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T13:43:00+00:00 rel-8b2fece733 PASS         promoted           v2 -> production v2
+  2026-12-12T13:43:04+00:00 rel-387c264d6a FAIL         blocked            v3 -> production v2
+  2026-12-12T13:43:08+00:00 rel-0ae4095171 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T13:43:11+00:00 rel-93316d35cb ROLLBACK     rolled-back        v2 -> production v2

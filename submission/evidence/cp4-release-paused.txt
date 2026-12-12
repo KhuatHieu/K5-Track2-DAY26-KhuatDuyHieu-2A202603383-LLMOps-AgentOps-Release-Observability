@@ -1,4 +1,3 @@
-[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
 baseline : n=20 (chấm 15, coverage 75.0%) | score 75.6% [cat 100.0%, pri 60.0%, esc 66.7%] | json_valid 100.0% | tool_err 0.0% | p95 1056 ms | cost/item $0.000064
 candidate: n=20 (chấm 15, coverage 75.0%) | score 93.3% [cat 100.0%, pri 86.7%, esc 93.3%] | json_valid 100.0% | tool_err 0.0% | p95 1106 ms | cost/item $0.000083
 
@@ -6,5 +5,5 @@ GATE (gate-v1): INCONCLUSIVE
   - baseline: judge_coverage=0.75 < min_judge_coverage=0.9
   - candidate: judge_coverage=0.75 < min_judge_coverage=0.9
 
-=> PAUSED | release rel-cdf057e466 | candidate v2 | production hiện tại: v1
-   evidence: {'baseline': 'submission/reports/rel-cdf057e466-baseline.json', 'candidate': 'submission/reports/rel-cdf057e466-candidate.json', 'gate': 'submission/reports/rel-cdf057e466-gate.json'}
+=> PAUSED | release rel-1c3ad69e24 | candidate v2 | production hiện tại: v1
+   evidence: {'baseline': 'submission/reports/rel-1c3ad69e24-baseline.json', 'candidate': 'submission/reports/rel-1c3ad69e24-candidate.json', 'gate': 'submission/reports/rel-1c3ad69e24-gate.json'}
