@@ -1,0 +1,5 @@
+[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
+v3-hotfix.yaml [sha256:b6a78dff3bf36319] dataset ds-1c5c47760c
+  n=20 (chấm 20, coverage 100.0%) | score 63.3% [cat 65.0%, pri 60.0%, esc 65.0%] | json_valid 85.0% | tool_err 0.0% | p95 1106 ms | cost/item $0.000083
+  report: /home/khuathieu/vinai20k/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/submission/reports/eval-v3-hotfix-b6a78dff.json
+  (không gửi trace lên Langfuse)

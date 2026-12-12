@@ -1,0 +1,5 @@
+[trace] Chưa có key Langfuse trong .env -> chạy không gửi trace.
+v2-temp1.yaml [sha256:8ffb07f48b3fdeb1] dataset ds-1c5c47760c
+  n=20 (chấm 20, coverage 100.0%) | score 81.7% [cat 85.0%, pri 75.0%, esc 85.0%] | json_valid 100.0% | tool_err 0.0% | p95 1106 ms | cost/item $0.000083
+  report: /home/khuathieu/vinai20k/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability/submission/reports/eval-v2-temp1-8ffb07f4.json
+  (không gửi trace lên Langfuse)
