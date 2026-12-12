@@ -6,7 +6,7 @@
 
 - Họ tên: Khuất Duy Hiếu
 - MSSV (trùng `student.yaml`): 2A202603383
-- Email: ⟨điền⟩
+- Email:26ai.hieukd@vinuni.edu.vn
 - Link repository: https://github.com/KhuatHieu/K5-Track2-DAY26-KhuatDuyHieu-2A202603383-LLMOps-AgentOps-Release-Observability
 - Dataset version (in ra khi chạy `eval`): `ds-1c5c47760c` (20 ticket); dữ liệu cao điểm `ds-ae6c9581bf`
 - Hệ điều hành / Python: Linux (Fedora, kernel 7.3) / Python 3.15.2
